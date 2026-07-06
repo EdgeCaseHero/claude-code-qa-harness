@@ -3,9 +3,8 @@
 > Framework E2E de référence **Playwright + TypeScript piloté par Claude Code** — la preuve qu'on
 > *construit* des systèmes QA autour de l'IA, pas qu'on se contente de l'utiliser.
 
-<!-- BADGE CI — à remplacer une fois le repo poussé sur GitHub :
-[![Playwright Tests](https://github.com/<org>/<repo>/actions/workflows/playwright.yml/badge.svg)](https://github.com/<org>/<repo>/actions/workflows/playwright.yml)
--->
+[![Playwright Tests](https://github.com/EdgeCaseHero/claude-code-qa-harness/actions/workflows/playwright.yml/badge.svg)](https://github.com/EdgeCaseHero/claude-code-qa-harness/actions/workflows/playwright.yml)
+[![Rapport Allure](https://img.shields.io/badge/Allure-rapport%20publi%C3%A9-2f5d4f)](https://edgecasehero.github.io/claude-code-qa-harness/)
 
 ---
 
@@ -26,7 +25,9 @@ respect automatique des conventions du framework (`CLAUDE.md`).
 ![Démo](docs/demo.gif)
 -->
 
-*(Placeholder — GIF de démonstration à ajouter une fois le repo public.)*
+*(Placeholder — GIF de démonstration à ajouter.)*
+
+📊 **[Rapport Allure du dernier run `main`](https://edgecasehero.github.io/claude-code-qa-harness/)** — publié automatiquement par la CI sur GitHub Pages.
 
 ## 3. Architecture
 
@@ -44,7 +45,8 @@ claude-code-qa-harness/
 ├── tests/                       specs *.spec.ts (orchestration + assertions, zéro action UI directe)
 │   ├── auth.spec.ts
 │   ├── cart.spec.ts
-│   └── checkout.spec.ts
+│   ├── checkout.spec.ts
+│   └── inventory.spec.ts
 ├── fixtures/test-fixtures.ts    injection des Page Objects via test.extend
 ├── utils/constants.ts           données de test (USERS, CUSTOMER, ROUTES, ITEMS)
 ├── .github/workflows/           CI GitHub Actions + publication des rapports
@@ -61,12 +63,14 @@ dans `tests/`. Les fixtures relient les deux. Voir [`CLAUDE.md`](./CLAUDE.md).
 
 L'objectif mesurable du harness est de réduire le coût de création d'un test conforme.
 
-| Métrique | Avant (artisanal) | Avec `/generate-test` |
+| Métrique | Avant (artisanal, estimé) | Avec `/generate-test` (mesuré) |
 | --- | --- | --- |
-| Temps de génération d'un spec POM conforme | ~X min | ~Y s |
+| Temps de génération d'un spec POM conforme | ~15–20 min | **52 s** |
 | Tests flaky tolérés en CI | — | 0 (web-first only) |
 
-> *X / Y sont des placeholders — à renseigner après mesure sur l'équipe.*
+> *Mesure réelle : génération de `tests/inventory.spec.ts` (tri par prix) le 6 juillet 2026 — extension
+> du Page Object + spec + typecheck + exécution verte incluse. La référence « artisanale » est une
+> estimation pour un spec POM conforme écrit à la main, conventions comprises.*
 
 ## 5. Comment lancer
 
@@ -74,7 +78,7 @@ L'objectif mesurable du harness est de réduire le coût de création d'un test 
 # Prérequis : Node 24 LTS
 npm install                 # résout les dépendances épinglées
 npx playwright install      # télécharge les navigateurs
-npm test                    # exécute les 5 tests contre saucedemo.com
+npm test                    # exécute les 6 tests contre saucedemo.com
 npm run allure:serve        # rapport Allure interactif
 ```
 
